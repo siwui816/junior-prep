@@ -13,6 +13,7 @@ const mime = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css'
 const srv = http.createServer((q, r) => { const f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); r.end(); return; } r.writeHead(200, {'content-type': (mime[path.extname(f)] || 'application/octet-stream') + '; charset=utf-8'}); fs.createReadStream(f).pipe(r); });
 const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'jshot-')), sleep = ms => new Promise(r => setTimeout(r, ms));
 let chrome;
+process.stdout.on('error', () => quit(0));   // 輸出接 head 時也要把 Chrome 關掉
 const quit = c => { try { chrome?.kill('SIGKILL'); } catch (e) {} srv.close(); setTimeout(() => { fs.rmSync(prof, {recursive: true, force: true}); process.exit(c); }, 300); };
 /* 在每個 iframe 裡：準備狀態、回傳每個區塊高度 */
 function prep(subj, which, fresh, fig) {

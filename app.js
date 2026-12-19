@@ -956,7 +956,7 @@ function paper(s, box) {
     let b = '';
     if (t === 'single') b = `<div class="opts ${q.wide ? 'wide' : ''}">${q.options.map((o, k) => `<div class="opt"><span class="bub">${L[k]}</span><span>${o}</span></div>`).join('')}</div>`;
     else if (t === 'fill') b = `<div class="fills">${q.answer.map((_, j) => `<span class="pbox">${esc((q.blanks || [])[j] || (q.answer.length > 1 ? `(${j + 1})` : ''))}＿＿＿＿＿＿</span>`).join('')}${q.unit && q.answer.length < 2 ? q.unit : ''}</div>`;
-    else if (t === 'calc') b = `<div class="workbox"></div><div class="fills">${q.answer.map((_, j) => `<span class="pbox">${esc((q.blanks || [])[j] || '答')}：＿＿＿＿＿＿＿＿${q.answer.length < 2 ? q.unit || '' : ''}</span>`).join('')}</div>`;
+    else if (t === 'calc') b = `<div class="workbox"></div><div class="fills">${q.answer.map((_, j) => `<span class="pbox">${esc(((q.blanks || [])[j] || '答').replace(/([^＝=：])$/, '$1：'))}＿＿＿＿＿＿＿＿${q.answer.length < 2 ? q.unit || '' : ''}</span>`).join('')}</div>`;
     else if (t === 'open') b = '<div class="lines"><i></i><i></i><i></i><i></i></div>';
     const pre = t === 'tf' || t === 'single' ? '<span class="pparen">（　　）</span>' : '';
     body += `<div class="q pq t-${t}"${q.say != null ? ` data-say="${esc(q.say)}"` : ''}><div class="stem"><span class="no">${pre}${i + 1}.</span><div>${q.stem || ''}${q.noP ? '' : `<span class="small mute">（${pts(q)} 分）</span>`}</div></div>${q.fig ? `<div class="fig">${figHTML(q.fig)}</div>` : ''}${b}</div>`;
