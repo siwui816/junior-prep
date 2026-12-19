@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>國一段考練習站</title>
+<meta name="description" content="給瑞祥高中國中部七年級同學的段考練習（非學校官方）：幽默圖解重點整理、原創模擬卷與單元考、自動計分與詳解，也能列印紙本試卷。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home"><span class="dot"></span>國一段考站</a>
+  <nav class="scroll" id="nav" aria-label="科目">
+    <a href="#home">首頁</a>
+    <a href="#chinese" data-s="chinese">國文</a>
+    <a href="#english" data-s="english">英語</a>
+    <a href="#math" data-s="math">數學</a>
+    <a href="#science" data-s="science">自然</a>
+    <a href="#social" data-s="social">社會</a>
+  </nav>
+  <nav class="tools" id="tools" aria-label="工具">
+    <a href="#wrong"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z M9 10l6 6 M15 10l-6 6"/></svg><span>錯題本</span></a>
+    <a href="#scores" aria-label="成績曲線"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16 M7 15l4-5 4 3 5-7"/></svg><span>成績曲線</span></a>
+    <a href="#info"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6 M12 7.5v.5"/></svg><span>考試資訊</span></a>
+    <a href="#settings" aria-label="設定"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3 M12 18.5v3 M2.5 12h3 M18.5 12h3 M5.3 5.3l2.1 2.1 M16.6 16.6l2.1 2.1 M5.3 18.7l2.1-2.1 M16.6 7.4l2.1-2.1"/></svg><span class="lbl">設定</span></a>
+  </nav>
+</header>
+<main id="app"><p class="band">載入中…</p></main>
+<div class="modal" id="modal" hidden><div class="box" role="dialog" aria-modal="true"><p id="modalText"></p><div class="row"><button id="modalNo" class="ghost">再檢查一下</button><button id="modalYes">確定</button></div></div></div>
+<script src="art/en-art.js?v=1"></script>
+<script src="data/g7-chinese.js?v=1"></script>
+<script src="data/g7-english.js?v=1"></script>
+<script src="data/g7-math.js?v=1"></script>
+<script src="data/g7-science.js?v=1"></script>
+<script src="data/g7-social.js?v=1"></script>
+<script src="data/sets/g7-chinese-2.js?v=1"></script>
+<script src="data/sets/g7-english-2.js?v=1"></script>
+<script src="data/sets/g7-math-2.js?v=1"></script>
+<script src="data/sets/g7-science-2.js?v=1"></script>
+<script src="data/sets/g7-social-2.js?v=1"></script>
+<script src="data/units/g7-chinese-e3.js?v=1"></script>
+<script src="data/units/g7-english-e3.js?v=1"></script>
+<script src="data/units/g7-math-e3.js?v=1"></script>
+<script src="data/units/g7-science-e3.js?v=1"></script>
+<script src="data/units/g7-social-e3.js?v=1"></script>
+<script src="mascots.js?v=1"></script>
+<script src="cheer.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
