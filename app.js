@@ -960,7 +960,7 @@ function paper(s, box) {
     else if (t === 'calc') b = `<div class="workbox"></div><div class="fills">${q.answer.map((_, j) => `<span class="pbox">${esc(((q.blanks || [])[j] || '答').replace(/([^＝=：])$/, '$1：'))}＿＿＿＿＿＿＿＿${q.answer.length < 2 ? q.unit || '' : ''}</span>`).join('')}</div>`;
     else if (t === 'open') b = '<div class="lines"><i></i><i></i><i></i><i></i></div>';
     const pre = t === 'tf' || t === 'single' ? '<span class="pparen">（　　）</span>' : '';
-    body += `<div class="q pq t-${t}"${q.say != null ? ` data-say="${esc(q.say)}"` : ''}><div class="stem"><span class="no">${pre}${i + 1}.</span><div>${q.stem || ''}${q.noP ? '' : `<span class="small mute">（${pts(q)} 分）</span>`}</div></div>${q.fig ? `<div class="fig">${figHTML(q.fig)}</div>` : ''}${b}</div>`;
+    body += `<div class="q pq t-${t}"${q.say != null ? ` data-say="${esc(q.say)}"` : ''}><div class="stem"><span class="no">${pre}${i + 1}.</span><div>${q.stem || ''}${q.noP ? '' : `<span class="small mute" style="white-space:nowrap">（${pts(q)} 分）</span>`}</div></div>${q.fig ? `<div class="fig">${figHTML(q.fig)}</div>` : ''}${b}</div>`;
   });
   const ans = `<div class="ans">${ex.qs.map((q, i) => typ(q) === 'open' ? `<p><b>${i + 1}.</b> 參考答案：${q.sample || ''}</p>` : `<p><b>${i + 1}. ${ansText(q)}</b> ${q.listen ? `<span class="small">【聽力稿】${esc(q.listen).replace(/\n/g, '　')}</span><br>` : ''}<span class="small">${q.explain || ''}</span></p>`).join('')}</div>`;
   box.innerHTML = `<section class="band"><div class="wrap paper">${pchooser}

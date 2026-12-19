@@ -49,7 +49,7 @@
     ['behind', (x, y) => ball(x + 14, y - 14, 13) + bx(x - 22, y - 6, 40, 28)], ['next to', (x, y) => bx(x - 34, y - 6, 36, 28) + ball(x + 18, y + 10, 12)], ['between', (x, y) => bx(x - 46, y, 28, 22) + bx(x + 18, y, 28, 22) + ball(x, y + 11, 10)]];
   const n3 = svg(340, 220, posCell.map(([t, f], i) => { const x = 4 + (i % 3) * 113, y = 4 + Math.floor(i / 3) * 108; return panel(x, y, 106, 102, ['blue', 'green', 'yellow', 'red', 'blue', 'green'][i]) + f(x + 53, y + 46) + text(x + 53, y + 92, t, {fs: 16, fw: 700}); }).join(''), '位置介系詞');
   const slot = (x, y, w, t, c) => `<rect x='${x}' y='${y}' width='${w}' height='38' rx='10' fill='var(--${c}soft)' stroke='var(--${c})' stroke-width='2'/>${text(x + w / 2, y + 25, t, {fs: 16, fw: 700})}`;
-  const n4 = svg(340, 206, [['直述句', [['Tom', 'blue', 86], ['can', 'red', 86], ['sing.', 'green', 86]]], ['問句', [['Can', 'red', 86], ['Tom', 'blue', 86], ['sing?', 'green', 86]]], ['What', [['What', 'yellow', 64], ['can', 'red', 58], ['Tom', 'blue', 62], ['do?', 'green', 58]]]].map(([n, ss], i) => { const y = 8 + i * 68; let x = 64; return text(30, y + 24, n, {fs: 14, fw: 700}) + ss.map(([t, c, w]) => { const r = slot(x, y, w, t, c); x += w + 7; return r; }).join(''); }).join('')
+  const n4 = svg(340, 206, [['直述句', [['Tom', 'blue', 86], ['can', 'red', 86], ['dance.', 'green', 86]]], ['問句', [['Can', 'red', 86], ['Tom', 'blue', 86], ['dance?', 'green', 86]]], ['What', [['What', 'yellow', 64], ['can', 'red', 58], ['Tom', 'blue', 62], ['do?', 'green', 58]]]].map(([n, ss], i) => { const y = 8 + i * 68; let x = 64; return text(30, y + 24, n, {fs: 14, fw: 700}) + ss.map(([t, c, w]) => { const r = slot(x, y, w, t, c); x += w + 7; return r; }).join(''); }).join('')
     + `<path d='M4 57 h332 M4 125 h332' stroke='var(--line)' stroke-width='2'/>` + text(200, 200, '不管是誰，can 後面都用原形', {fs: 14, fw: 700, c: 'var(--red)'}), 'can 的句型');
   const nr = svg(340, 212, [['要做', '動詞原形', 'Sit down.', 'green'], ['要⋯⋯（形容詞）', 'Be＋形容詞', 'Be quiet.', 'blue'], ['不要', 'Don\'t＋原形', 'Don\'t be late.', 'red'], ['一起', 'Let\'s＋原形', 'Let\'s go.', 'yellow']].map(([a, b, c, k], i) => { const y = 5 + i * 52; return panel(4, y, 332, 46, k) + text(16, y + 29, a.replace('（形容詞）', ''), {fs: 15, fw: 700, a: 'start'}) + text(140, y + 29, b, {fs: 15, fw: 700, c: 'var(--red)'}) + text(324, y + 29, c, {fs: 15, fw: 700, a: 'end'}); }).join(''), '祈使句四種說法');
 
@@ -63,9 +63,9 @@
     unit('e3', 'Lesson 3', 'Let\'s Get Some Ideas from RoomGPT', 'Where 問答、位置介系詞、祈使句（Be、Don\'t、Let\'s）、受格代名詞，房間的單字', {
       hook: '全家最神祕的地方是你的房間：東西明明在裡面，卻只有媽媽找得到。',
       fig: n3, figcap: '球在哪裡？以箱子或桌子為準來看。',
-      points: ['Where is＋一個？Where are＋兩個以上？回答用 It\'s 或 They\'re 加位置。', 'next to、beside 是「在旁邊」，near 是「在附近」，in front of 是「在前面」。', '在兩者中間：between A <b>and</b> B。', '祈使句用動詞原形開頭：Sit down.；遇到形容詞先放 Be：Be quiet.', '不要做用 Don\'t，一起做用 Let\'s，後面都接動詞原形。'],
+      points: ['Where is＋一個？Where are＋兩個以上？回答用 It\'s 或 They\'re 加位置。', 'next to、beside 是「在旁邊」，near 是「在附近」，in front of 是「在前面」。', '在兩者中間：between A <b>and</b> B。', '祈使句用動詞原形開頭：Sit down.；遇到形容詞先放 Be：Be nice.', '不要做用 Don\'t，一起做用 Let\'s，後面都接動詞原形。'],
       mnemonic: 'in 裡 on 上 under 下，behind 在後 between 夾；Don\'t 和 Let\'s 帶原形，碰到形容詞 be 先行。',
-      trap: '「不要遲到」是 Don\'t <b>be</b> late.，因為 late 是形容詞。還有 behind 後面不加 of，但 in front 後面一定要 of。',
+      trap: '「不要難過」是 Don\'t <b>be</b> sad.，因為 sad 是形容詞。還有 behind 後面不加 of，但 in front 後面一定要 of。',
       joke: '「我的作業在哪裡？」老師也很想知道，而且已經問了三天。'
     }, {
       p3: {title: 'My New Bedroom', html: `<p>Hi, I\'m Amy. This is my new bedroom. It isn\'t big, but it\'s very quiet. My bed is <b>(1)</b>${b} the window and the desk. My books are on the desk, and my bag is under it. <b>(2)</b>${b} is Momo, my cat? Is she on the chair? No. Is she in the box? No. Look at the blanket（毛毯）on my bed. She\'s under <b>(3)</b>${b}! Now my little brother is in front of the door. "Come in, Ben, but please <b>(4)</b>${b} on my bed. It\'s new!"</p>`}
@@ -98,7 +98,7 @@
     unit('e4', 'Lesson 4', 'I Can Listen to Their Songs Again and Again', '助動詞 can 的肯定句、否定句、Yes／No 問答、What／Where＋can，行人安全與音樂的單字', {
       hook: 'can 是英文裡最好相處的字：不管後面是誰，它都不變臉。要是每位同學都這樣就好了。',
       fig: n4, figcap: '問句只要把 can 搬到人的前面，動詞一直是原形。',
-      points: ['can 表示「會、能、可以」，後面接動詞原形，主詞是誰都不變。', '否定用 can\'t 或 cannot：He can\'t swim.', '問句把 can 放前面：Can she cook? 回答 Yes, she can.／No, she can\'t.', 'What can you do?（你會做什麼？）Where can we sit?（我們可以坐哪裡？）', 'Can I…? 可以請求允許，Can you…? 可以請人幫忙。'],
+      points: ['can 表示「會、能、可以」，後面接動詞原形，主詞是誰都不變。', '否定用 can\'t 或 cannot：He can\'t swim.', '問句把 can 放前面：Can he cook? 回答 Yes, he can.／No, he can\'t.', 'What can you do?（你會做什麼？）Where can we swim?（我們可以在哪裡游泳？）', 'Can I…? 可以請求允許，Can you…? 可以請人幫忙。'],
       mnemonic: 'can 後原形不加 s，問句 can 往前移；用 can 問就用 can 答，can\'t 就是不可以。',
       trap: '主詞是 he 或 she 時，也是 He <b>can play</b>，不是 cans play，也不是 can plays。',
       joke: '問你會不會背單字，答 Yes, I can.；問你背了沒，空氣突然很安靜。'
@@ -126,14 +126,14 @@
       {level: '難', passage: 'p4', stem: 'Which is true?（哪一句是對的？）', options: ['Ben can play the guitar.', 'Amy can dance very well.', 'The show is in a classroom.', 'People can be late for the show.'], wide: true, answer: 2, explain: '文章說表演在 Room 305，又說「You can sit in our classroom」，所以在教室裡。Ben 不會彈吉他，Amy 不會跳舞，文章也請大家不要遲到。'},
 
       {section: S4, type: 'fill', level: '難', stem: SPELL + 'Don\'t sit on the g _ _ _ _ d. Here\'s a chair for you.', answer: ['ground'], say: 'ground', explain: '有椅子可以坐，不要坐在「地上」，地面是 ground，共六個字母，中間是 ou。'},
-      {type: 'fill', level: '中', stem: SPELL + 'Good morning, class! Please s _ _ _ d up.', answer: ['stand'], say: 'stand', explain: '「站起來」是 stand up，相反的「坐下」是 sit down。祈使句用動詞原形，不加 s。'},
+      {type: 'fill', level: '中', stem: SPELL + 'Don\'t sit on the desk, Ken. Please s _ _ _ d up.', answer: ['stand'], say: 'stand', explain: '叫 Ken 不要坐在書桌上，要他「站起來」，是 stand up；相反的「坐下」是 sit down。祈使句用動詞原形，不加 s。'},
       {type: 'fill', level: '中', stem: '把句子改成否定句，填一個字：<br>My dad can drive. → My dad ______ drive.', answer: ["can't|can’t|cannot"], say: '', explain: 'can 的否定是 can\'t，也可以寫成 cannot，後面的動詞 drive 維持原形。'}
     ]),
 
     unit('er2', 'Review 2', 'Lesson 3–4 總複習', '混合 Lesson 3 和 Lesson 4：Where 問答、位置介系詞、祈使句、受格代名詞、can 的問答', {
       hook: '老師一天說最多的英文：Sit down.、Be quiet.、Don\'t be late.。恭喜，你已經聽力滿分了。',
       fig: nr, figcap: '四種祈使句，後面都是動詞原形。',
-      points: ['祈使句前面沒有主詞 you，直接用動詞原形開頭。', 'can、Don\'t、Let\'s 後面的動詞都用原形。', '介系詞或動詞後面的人用受格：me、you、him、her、it、us、them。', '疑問詞＋be 動詞或 can＋主詞：Where <b>is it</b>? What <b>can I</b> do?', 'A: Can you help me? B: Sure. 是請人幫忙；Can I sit here? 是問可不可以。'],
+      points: ['祈使句前面沒有主詞 you，直接用動詞原形開頭。', 'can、Don\'t、Let\'s 後面的動詞都用原形。', '介系詞或動詞後面的人用受格：me、you、him、her、it、us、them。', '疑問詞＋be 動詞或 can＋主詞：Where <b>is it</b>? What <b>can I</b> do?', 'A: Can you help me? B: Sure. 是請人幫忙；Can I open the door? 是問可不可以。'],
       mnemonic: '我 me 他 him 她是 her，我們 us 他們 them；介系詞後用受格，順序別顛倒。',
       trap: '請大家聽「他們」說，是 listen to <b>them</b>，不是 listen to they。listen 後面還要有 to。',
       joke: 'Let\'s clean the classroom! 說這句話的人，通常會第一個消失。'
@@ -143,7 +143,7 @@
       {section: S1, level: '中', stem: PIC, listen: 'W: The ball is on the box. The apples are next to the box.', options: [appleBall[1], appleBall[2], appleBall[0]], answer: 2, explain: '球要在箱子上面（on），蘋果要在箱子旁邊（next to）。兩個條件都要符合；第一張剛好相反，第二張的球也在旁邊。'},
       {level: '易', stem: PIC, listen: 'M: The girl is between her parents.', options: [trio('girl', 'M', 'D'), trio('M', 'girl', 'D'), trio('M', 'boy', 'D')], answer: 1, explain: 'between her parents 是「在爸媽中間」，而且是 girl（女孩）。第一張女孩站在最旁邊，第三張中間是男孩。'},
       {level: '易', stem: QA, listen: 'W: Where can I wash my hands?', options: ['In the bathroom.', 'Yes, you can.', 'They\'re my hands.'], answer: 0, explain: 'Where 問地點，回答 In the bathroom.。Where 問句不能用 Yes 回答。'},
-      {level: '中', stem: DIA, listen: "W: Can you help me, Leo? My hat isn't in my room.\nM: Is it on the sofa?\nW: No.\nM: Look behind the door.\nW: Oh, it's here. Thank you!\nQ: Where is the hat?", options: ['On the sofa.', 'Behind the door.', 'In the girl\'s room.'], answer: 1, explain: 'Leo 請她看門後面，她說「Oh, it\'s here.」，所以帽子在門後面。沙發和房間都已經說 No 或 isn\'t。'},
+      {level: '中', stem: DIA, listen: "W: Can you help me, Leo? My hat isn't in my room.\nM: Is it on the sofa?\nW: No.\nM: Look behind the kitchen door.\nW: Oh, it's here. Thank you!\nQ: Where is the hat?", options: ['On the sofa.', 'Behind the door.', 'In the girl\'s room.'], answer: 1, explain: 'Leo 請她看廚房的門後面，她說「Oh, it\'s here.」，所以帽子在門後面。沙發和房間都已經說 No 或 isn\'t。'},
 
       {section: S2, level: '易', stem: '看下圖的公園規定。What can people do in the park?', fig: rules, options: ['Swim.', 'Cook lunch.', 'Take photos.', 'Walk their dogs.'], answer: 2, explain: '只有 take photos 打勾，所以可以拍照。游泳、煮東西和遛狗都打叉，表示不可以。'},
       {level: '易', stem: `A: ${b} I sit here?<br>B: Sorry, you can\'t. This is my sister\'s chair.`, options: ['Can', 'Am', 'Let\'s', 'Don\'t'], answer: 0, explain: '回答是 you can\'t，所以用 Can I…? 問「我可以……嗎」。用 can 問，就用 can 或 can\'t 答。'},

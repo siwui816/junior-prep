@@ -252,7 +252,7 @@
    "「差不多先生」是虛構的人物，代表做事不認真、不求精確的人。",
    "表面說好話，其實是批評，叫作反諷；說出和心意相反的話，叫作倒反。",
    "事情由小到大：買糖、上學、記帳、搭車、看病，後果愈來愈嚴重。",
-   "主旨：凡事敷衍，害了自己，也會害了整個社會。"
+   "主旨：凡事馬虎，害了自己，也會害了整個社會。"
   ],
   "mnemonic": "紅白糖、山陝西、十千字、誤火車、找錯醫。",
   "trap": "課文說他「有德行」「圓通」，不是真的稱讚。看到好話要先想：事情真的值得誇嗎？",
@@ -815,7 +815,7 @@
    "points": 6,
    "stem": "看注音寫國字：這個消息沒有查證就一再轉傳，結果以「<span class='zy'>ㄜˊ</span>」傳「<span class='zy'>ㄜˊ</span>」。（兩格同一個字，寫一個就好）",
    "answer": [
-    "訛"
+    "訛|訛訛"
    ],
    "topic": "語文天地二 閱讀策略與資料檢索",
    "level": "中",
@@ -1271,7 +1271,7 @@
  ],
  "note": {
   "hook": "最好的幫忙，是先問一句：「需要我幫忙嗎？」",
-  "fig": "<svg viewBox='0 0 320 204' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='無障礙設施與尊重的態度' stroke-linejoin='round' stroke-linecap='round' font-family='inherit'><circle cx='62' cy='92' r='28' fill='none' stroke='var(--ink)' stroke-width='5'/><circle cx='62' cy='92' r='28' fill='none' stroke='#7fb6e6' stroke-width='2'/><path d='M62 66 V118 M36 92 H88 M44 74 L80 110 M80 74 L44 110' stroke='var(--ink)' stroke-width='1.5'/><path d='M34 48 V78 H74 L86 108 H98' fill='none' stroke='var(--ink)' stroke-width='5'/><circle cx='96' cy='114' r='7' fill='#fff' stroke='var(--ink)' stroke-width='3'/><path d='M26 48 H38' stroke='var(--ink)' stroke-width='5'/><text x='62' y='24' text-anchor='middle' font-size='16' font-weight='700' fill='var(--ink)'>大家都能到</text><rect x='116' y='12' width='196' height='48' rx='12' fill='var(--bluesoft)' stroke='var(--blue)' stroke-width='2'/><text x='214' y='30.9' text-anchor='middle' font-size='15' font-weight='700' fill='var(--ink)'>斜坡、電梯</text><text x='214' y='51.9' text-anchor='middle' font-size='15' font-weight='400' fill='var(--ink)'>讓輪椅也能通行</text><rect x='116' y='68' width='196' height='48' rx='12' fill='var(--yellowsoft)' stroke='var(--yellow)' stroke-width='2'/><text x='214' y='86.9' text-anchor='middle' font-size='15' font-weight='700' fill='var(--ink)'>導盲磚</text><text x='214' y='107.9' text-anchor='middle' font-size='15' font-weight='400' fill='var(--ink)'>幫助視障者辨認方向</text><rect x='8' y='140' width='148' height='56' rx='12' fill='var(--greensoft)' stroke='var(--green)' stroke-width='2'/><text x='82' y='162.9' text-anchor='middle' font-size='15' font-weight='700' fill='var(--ink)'>先問</text><text x='82' y='183.9' text-anchor='middle' font-size='15' font-weight='400' fill='var(--ink)'>再幫忙</text><rect x='164' y='140' width='148' height='56' rx='12' fill='var(--redsoft)' stroke='var(--red)' stroke-width='2'/><text x='238' y='162.9' text-anchor='middle' font-size='15' font-weight='700' fill='var(--ink)'>平常心對待</text><text x='238' y='183.9' text-anchor='middle' font-size='15' font-weight='400' fill='var(--ink)'>不盯著看、不取笑</text></svg>",
+  "fig": "<svg viewBox='0 0 320 204' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='無障礙設施與尊重的態度' stroke-linejoin='round' stroke-linecap='round' font-family='inherit'><circle cx='62' cy='92' r='28' fill='none' stroke='var(--ink)' stroke-width='5'/><circle cx='62' cy='92' r='28' fill='none' stroke='#7fb6e6' stroke-width='2'/><path d='M62 66 V118 M36 92 H88 M44 74 L80 110 M80 74 L44 110' stroke='var(--ink)' stroke-width='1.5'/><path d='M34 48 V78 H74 L86 108 H98' fill='none' stroke='var(--ink)' stroke-width='5'/><circle cx='96' cy='114' r='7' fill='#fff' stroke='var(--ink)' stroke-width='3'/><path d='M26 48 H38' stroke='var(--ink)' stroke-width='5'/><text x='62' y='24' text-anchor='middle' font-size='16' font-weight='700' fill='var(--ink)'>大家都能到</text><rect x='116' y='12' width='196' height='48' rx='12' fill='var(--bluesoft)' stroke='var(--blue)' stroke-width='2'/><text x='214' y='30.9' text-anchor='middle' font-size='15' font-weight='700' fill='var(--ink)'>斜坡、電梯</text><text x='214' y='51.9' text-anchor='middle' font-size='15' font-weight='400' fill='var(--ink)'>讓輪椅也能通行</text><rect x='116' y='68' width='196' height='48' rx='12' fill='var(--yellowsoft)' stroke='var(--yellow)' stroke-width='2'/><text x='214' y='86.9' text-anchor='middle' font-size='15' font-weight='700' fill='var(--ink)'>導盲磚</text><text x='214' y='107.9' text-anchor='middle' font-size='15' font-weight='400' fill='var(--ink)'>讓視障者安心走路</text><rect x='8' y='140' width='148' height='56' rx='12' fill='var(--greensoft)' stroke='var(--green)' stroke-width='2'/><text x='82' y='162.9' text-anchor='middle' font-size='15' font-weight='700' fill='var(--ink)'>先問</text><text x='82' y='183.9' text-anchor='middle' font-size='15' font-weight='400' fill='var(--ink)'>再幫忙</text><rect x='164' y='140' width='148' height='56' rx='12' fill='var(--redsoft)' stroke='var(--red)' stroke-width='2'/><text x='238' y='162.9' text-anchor='middle' font-size='15' font-weight='700' fill='var(--ink)'>平常心對待</text><text x='238' y='183.9' text-anchor='middle' font-size='15' font-weight='400' fill='var(--ink)'>不盯著看、不取笑</text></svg>",
   "figcap": "無障礙包括環境，也包括每個人的態度。",
   "points": [
    "作者簡媜，是現代散文作家。",

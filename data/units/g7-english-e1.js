@@ -39,7 +39,7 @@
   /* 家族樹 */
   const nm = (x, y, t, c) => `<rect x='${x - 31}' y='${y - 15}' width='62' height='30' rx='10' fill='var(--${c}soft)' stroke='var(--${c})' stroke-width='2'/>${text(x, y + 5, t, {fs: 15, fw: 700})}`;
   const tree = svg(320, 200, `<path d='M160 45 V66 M112 66 H208 M112 66 V86 M208 66 V86 M78 116 V156 M242 116 V156' fill='none' stroke='var(--mute)' stroke-width='2.5'/>` + nm(160, 30, 'May', 'red')
-    + nm(44, 101, 'Lisa', 'red') + nm(112, 101, 'Tom', 'blue') + nm(208, 101, 'Kate', 'red') + nm(276, 101, 'Jack', 'blue') + nm(78, 171, 'Ben', 'blue') + nm(242, 171, 'Amy', 'red')
+    + nm(44, 101, 'Lisa', 'red') + nm(112, 101, 'Tom', 'blue') + nm(208, 101, 'Kate', 'red') + nm(276, 101, 'Sam', 'blue') + nm(78, 171, 'Ben', 'blue') + nm(242, 171, 'Amy', 'red')
     + `<path d='M75 101 h6 M239 101 h6' stroke='var(--ink)' stroke-width='3'/><path d='M78 116 V101 M242 116 V101' stroke='var(--mute)' stroke-width='2.5'/>`, '家族樹');
   const zoo = svg(300, 170, `<rect x='2' y='2' width='296' height='166' rx='12' fill='var(--il-wall)'/><path d='M180 140 Q240 46 298 82 V140z' fill='#b5dfae' stroke='#6fb56a' stroke-width='1.5'/><path d='M2 138 h296 v18 q0 12 -12 12 h-272 q-12 0 -12 -12z' fill='#8ccf87'/>` + animal('monkey', 246, 48, .5) + boy(40, 84, 1.1) + animal('rabbit', 100, 104, .85) + animal('rabbit', 148, 104, .85) + tag(40, 24, 'Ben'), 'Ben 和動物');
   const idcard = svg(300, 170, `<rect x='4' y='4' width='292' height='162' rx='14' fill='var(--paper)' stroke='var(--blue)' stroke-width='2.5'/><rect x='16' y='18' width='84' height='100' rx='10' fill='var(--bluesoft)'/><path d='M36 118 q2 -34 22 -34 q20 0 22 34z' fill='#6cc58a' stroke='${O}' stroke-width='1.8'/>` + kid(58, 62, 'b', 23) + text(58, 144, 'Nick', {fs: 18, fw: 700})
@@ -75,7 +75,7 @@
       {section: S1, level: '易', stem: PIC, listen: "W: That man is my uncle. He's a farmer.", options: [one('cook'), one('farmer'), one('doctor')], answer: 1, explain: 'farmer 是農夫，選戴草帽、穿吊帶褲的圖。戴高帽的是 cook（廚師），掛聽診器的是 doctor（醫生）。'},
       {level: '中', stem: PIC, listen: 'M: My name is Leo, and my number is thirteen.', options: [shirt('30'), shirt('15'), shirt('13')], answer: 2, explain: 'thirteen 是 13，重音在後面，尾音有 n；thirty 是 30，重音在前面；15 是 fifteen。'},
       {level: '易', stem: QA, listen: "M: Who's that woman?", options: ['She\'s my aunt.', 'Yes, she is.', 'She\'s forty years old.'], answer: 0, explain: 'Who 問那位女士是誰，回答她是我阿姨。Who 開頭的問句不用 Yes 回答；幾歲要用 How old 問。'},
-      {level: '中', stem: DIA, listen: "M: Is that young man your brother, Amy?\nW: No, he isn't. He's my cousin, Jack.\nM: Is he a teacher?\nW: No. He's a nurse.\nQ: Who is Jack?", options: ['He\'s Amy\'s brother.', 'He\'s Amy\'s teacher.', 'He\'s Amy\'s cousin.'], answer: 2, explain: 'Amy 說「He\'s my cousin, Jack.」，所以 Jack 是她的表（堂）兄弟。男生猜的 brother 和 teacher，Amy 都回答 No。'},
+      {level: '中', stem: DIA, listen: "M: Is that young man your brother, Amy?\nW: No, he isn't. He's my cousin, Andy.\nM: Is he a teacher?\nW: No. He's a nurse.\nQ: Who is Andy?", options: ['He\'s Amy\'s brother.', 'He\'s Amy\'s teacher.', 'He\'s Amy\'s cousin.'], answer: 2, explain: 'Amy 說「He\'s my cousin, Andy.」，所以 Andy 是她的表（堂）兄弟。男生猜的 brother 和 teacher，Amy 都回答 No。'},
 
       {section: S2, level: '中', stem: `看下圖的家族樹：May 是 Tom 和 Kate 的媽媽。<br>Kate is Ben\'s ${b}.`, fig: tree, options: ['daughter', 'cousin', 'mother', 'aunt'], answer: 3, explain: 'Ben 的爸爸是 Tom，Kate 是 Tom 的姊妹，所以 Kate 是 Ben 的姑姑 aunt。Ben 的媽媽是 Lisa；Kate 的女兒 Amy 才是 Ben 的 cousin。'},
       {level: '易', stem: `A: Is your mother a doctor?<br>B: ${b} She\'s a nurse.`, options: ['No, she isn\'t.', 'Yes, she is.', 'No, he isn\'t.', 'No, it isn\'t.'], answer: 0, explain: '後面說她是護理師，所以不是醫生，用 No 回答。your mother 用 she 代替，所以是 No, she isn\'t.。'},
@@ -84,7 +84,7 @@
       {level: '易', stem: `A: ${b} is that handsome man?<br>B: He\'s my uncle.`, options: ['Who', 'What', 'How', 'How old'], answer: 0, explain: '回答「他是我叔叔」，說明這個人是誰，所以用 Who 問。How old 問幾歲，What 問東西是什麼。'},
       {level: '中', stem: `A: How old is your son, Mr. Lin?<br>B: ${b}`, options: ['He\'s fine.', 'He\'s a cook.', 'Yes, he\'s seven.', 'He\'s seven years old.'], answer: 3, explain: 'How old 問幾歲，回答 He\'s seven years old.。疑問詞開頭的問句不能用 Yes 回答；He\'s fine. 是回答身體好不好。'},
       {level: '中', stem: `Mr. Wu is Mrs. Wu\'s husband. Mrs. Wu is his ${b}.`, options: ['aunt', 'wife', 'son', 'daughter'], answer: 1, explain: 'husband 是丈夫，所以吳太太是吳先生的 wife（妻子）。son 是兒子，daughter 是女兒，aunt 是阿姨或姑姑。'},
-      {level: '中', stem: `My number is twelve. Her number is twelve, ${b}.`, options: ['too', 'very', 'really', 'nice'], answer: 0, explain: '兩個人的號碼都是 12，「也」用 too，放在句尾，前面加逗號。very 是「很」，後面要接形容詞。'},
+      {level: '中', stem: `My number is eleven. Her number is eleven, ${b}.`, options: ['too', 'very', 'really', 'nice'], answer: 0, explain: '兩個人的號碼都是 11，「也」用 too，放在句尾，前面加逗號。very 是「很」，後面要接形容詞。'},
       {level: '難', stem: '下列哪一個句子的文法正確？', options: ['My cousin very tall.', 'Is your uncle is a farmer?', 'That is a beautiful classroom.', 'Who\'s is that woman?'], wide: true, answer: 2, explain: '「That is a beautiful classroom.」的 is、a 和形容詞位置都正確。其他三句要改成：My cousin is very tall.、Is your uncle a farmer（只留一個 is）、Who is that woman（Who\'s 已經包含 is）。'},
 
       {section: S3, level: '易', passage: 'p1', stem: 'What is Lily?（Lily 的工作是什麼？）', options: ['A cook.', 'A teacher.', 'A doctor.', 'A farmer.'], answer: 1, explain: 'Amy 說「She\'s a PE teacher.」，Lily 是體育老師。cook 是 Lily 的丈夫 Jack 的工作。'},
@@ -100,7 +100,7 @@
     unit('e2', 'Lesson 2', 'What Are These?', 'this／that／these／those、名詞複數、What 問答、we／they、複數名詞的所有格，動物的單字', {
       hook: '走進動物園，指著一群羊大喊 This is sheep!，羊聽了都想排隊來教你文法。',
       fig: n2, figcap: '先看「幾個」，再看「離說話的人近不近」。',
-      points: ['近的用 this（一個）、these（兩個以上）；遠的用 that、those。', 'this、that 配 is；these、those 配 are。', '問一個：What is this? 答 It\'s a fox. 問很多：What are these? 答 They\'re foxes.', '名詞複數：dogs、foxes、babies；不規則要背：mouse → mice，child → children，sheep → sheep。', '複數所有格：字尾有 s 只加撇號（the boys\' room），沒有 s 加 \'s（children\'s books）。'],
+      points: ['近的用 this（一個）、these（兩個以上）；遠的用 that、those。', 'this、that 配 is；these、those 配 are。', '問一個：What is this? 答 It\'s a fox. 問很多：What are these? 答 They\'re foxes.', '名詞複數：dogs、foxes、families；不規則要背：woman → women，child → children，sheep → sheep。', '複數所有格：字尾有 s 只加撇號（the girls\' bags），沒有 s 加 \'s（children\'s books）。'],
       mnemonic: '近 this 遠 that，一個配 is；these 和 those，一群配 are。',
       trap: '問 What are these? 時，回答要用 <b>They\'re</b>，不是 These are 也不是 It\'s。we、you、they 一定配 are。',
       joke: '兩隻羊還是 sheep，三隻也是 sheep。牠們不加 s，因為懶得改名牌。'
@@ -124,7 +124,7 @@
 
       {section: S3, level: '易', passage: 'p2', stem: 'How old is the lion?', options: ['Nine years old.', 'Six years old.', 'Four years old.', 'Two years old.'], answer: 0, explain: 'Picture 1 說獅子 King「He\'s nine years old.」。six 是老鼠的長度，four 是圖片的張數，two 是斑馬的隻數。'},
       {level: '中', passage: 'p2', stem: 'What animal is in Picture 3?', options: ['A rat.', 'A zebra.', 'A mouse.', 'A rabbit.'], answer: 2, explain: '文章先問是 rat 還是 mouse，接著回答「It\'s a mouse.」。rat 只是問句裡的猜測。'},
-      {level: '中', passage: 'p2', stem: 'Who are Leo and Lucy?', options: ['They\'re Ben\'s parents.', 'They\'re Amy\'s cousins.', 'They\'re Ben\'s pets.', 'They\'re Amy\'s teachers.'], answer: 1, explain: 'Ben 和 Amy 說「They\'re our cousins, Leo and Lucy.」，所以他們是 Ben 和 Amy 的表（堂）兄弟姊妹。'},
+      {level: '中', passage: 'p2', stem: 'Who are Leo and Lucy?', options: ['They\'re Ben\'s aunt and uncle.', 'They\'re Amy\'s cousins.', 'They\'re Ben\'s pets.', 'They\'re Amy\'s teachers.'], answer: 1, explain: 'Ben 和 Amy 說「They\'re our cousins, Leo and Lucy.」，所以他們是 Ben 和 Amy 的表（堂）兄弟姊妹。'},
       {level: '難', passage: 'p2', stem: 'Which is true?（哪一句是對的？）', options: ['King is a young lion.', 'Leo and Lucy are rabbits.', 'The mouse is sixteen centimeters long.', 'The two zebras are not the same.'], wide: true, answer: 3, explain: '文章說兩隻斑馬的條紋不同，所以不一樣。King 是老獅子；Leo 和 Lucy 只是戴兔子帽的人；老鼠長六公分（six），不是十六公分。'},
 
       {section: S4, type: 'fill', level: '易', stem: SPELL + 'It\'s a big cat. It\'s orange and black. It\'s a t _ _ _ r.', answer: ['tiger'], say: 'tiger', explain: '橘色和黑色的大型貓科動物是 tiger（老虎），共五個字母。'},
@@ -137,7 +137,7 @@
       fig: n3, figcap: '看字尾決定怎麼變；不規則的就跟它交個朋友，背起來。',
       points: ['主詞是一個（不是 I 或 you）配 is，兩個以上配 are。', '問人用 Who，問東西用 What，問年齡用 How old。', 'A and I 換成 we；A and B（沒有我）換成 they。', '所有格後面接名詞：my、your、his、her、its、our、their。', '形容詞前後的順序：a＋形容詞＋名詞，例如 a cute dog。'],
       mnemonic: 's, x, ch, sh 加 es；子音加 y 變 ies；老鼠 mice、綿羊 sheep、孩子 children。',
-      trap: 'child 的複數 children 已經是「很多個」，不能再加 s；「孩子們的」寫 children<b>\'s</b>，不是 childrens\'。',
+      trap: 'woman 的複數 women 已經是「很多個」，不能再加 s；「女士們的」寫 women<b>\'s</b>，不是 womens\'。',
       joke: '老師不怕你寫錯，只怕你把 mouses 寫得理直氣壯，還畫了兩隻。'
     }, {
       p3: {title: 'Pet Day（寵物日；age：年齡）', html: `<table><tr><th>Student</th><th>Pet</th><th>Name</th><th>Age</th></tr><tr><td>Amy</td><td>rabbit</td><td>Snow</td><td>2</td></tr><tr><td>Ben</td><td>two mice</td><td>Dot, Dash</td><td>1</td></tr><tr><td>Kate</td><td>dog</td><td>Lucky</td><td>12</td></tr><tr><td>Leo</td><td>snake</td><td>Ziggy</td><td>5</td></tr></table><p>It\'s Pet Day in our class. These are our pets. Amy\'s rabbit is white. Ben\'s pets are very small. Kate\'s dog is old, but it\'s really smart. Leo\'s pet is long, but it isn\'t a bad animal.</p><p>Our teacher, Mr. Wu, isn\'t in the table. His pets are not in our classroom. They\'re too big! They\'re two horses. They\'re on his parents\' farm（農場）.</p>`}

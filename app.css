@@ -484,7 +484,7 @@ nav a.dim{opacity:.45}
   .fill input{width:7.5em}
 }
 /* 圖裡的「紅色」維持紅色，不跟著科目色變（圖說會寫顏色） */
-body[data-s] #app .nfig,body[data-s] #app .fig{--red:light-dark(#d32f4c,#ff6b81);--redsoft:light-dark(#fde3e8,#3a1f26);--line:light-dark(#f2b8c3,#5a2f39)}
+body[data-s] #app .nfig,body[data-s] #app .fig,body[data-s] #app .passage svg{--red:light-dark(#d32f4c,#ff6b81);--redsoft:light-dark(#fde3e8,#3a1f26);--line:light-dark(#f2b8c3,#5a2f39)}
 /* 英語發音：點英文就念 */
 .say{cursor:pointer;border-bottom:2px dotted var(--blue);border-radius:3px;padding:0 1px}
 .say:hover,.say.on{background:var(--bluesoft)}
@@ -603,3 +603,6 @@ body[data-s] #app .fill input.right,.wq .fill input.right{background:var(--okbg)
 .passage svg{max-width:440px}
 /* 注音和聲調不拆成兩行 */
 .zy{white-space:nowrap}
+/* 大題標題換行時平均分配，避免只剩「分）」掉到第二行 */
+.secthead,.psect{text-wrap:balance}
+@media(max-width:600px){.secthead{font-size:18px}}

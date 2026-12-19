@@ -79,13 +79,21 @@
 - 行政院國情簡介（土地）：https://www.ey.gov.tw/state/4447F4A951A1EC45/094b1d53-de8d-4393-bde6-ab092969cce4
 - 全國法規資料庫：https://law.moj.gov.tw/ ；社區發展工作綱要：衛生福利部、彰化縣政府公開文件
 - 曹公圳：中央研究院人社中心 https://gis.rchss.sinica.edu.tw/canal/wp-content/uploads/2013/03/cgcanal_2012.pdf
-- 八堡圳：彰化縣政府 https://files.chcg.gov.tw/files/故鄉01_58_1090314.pdf
+- 八堡圳：農業部農田水利署 https://www.ia.gov.tw/zh-TW/media/StoryContent?a=109&id=449&p=1&listid=109 （施世榜 1709 年開工、康熙五十八年〔1719〕完工，引濁水溪）
+- 瑠公圳、三大水圳：國家教育研究院 https://taiwanstory.naer.edu.tw/pdf/2_20/2_20.pdf （郭錫瑠興建、1765 年大雨毀壞、兒子郭元芬完成）
 - 清代港口與對渡：林玉茹〈清中葉臺灣三大區域型經濟區的成立〉 https://www.aisixiang.com/data/91173.html
 - 土牛溝與番界：臺灣大學吳聰敏講義 https://homepage.ntu.edu.tw/~ntut019/te400/BK-T4C-6-8-rev.pdf
 - 加禮宛事件：國家教育研究院補充教材 https://stv.naer.edu.tw/data/supplementary/原住民族重大歷史事件補充教材-加禮宛事件.pdf
 - 馬偕與理學堂大書院：國立自然科學博物館館訊 https://libknowledge.nmns.edu.tw/nmns/upload/quaterly/000001303/209000c/201404_05.pdf
 - 馬雅各：教育部教育大市集 https://market.cloud.edu.tw/resources/web/1658428
-- 只由搜尋摘要或第二手資料確認（沒有讀到原文）：八堡圳、瑠公圳、加禮宛事件、馬偕、馬雅各（上列連結只看到摘要），三大民變年代、巴克禮教會報 1885 年創刊、平埔族群 1823 年前後遷入埔里、史前文化分期、荷西鄭氏年代。這些都是課綱共同內容，但年代請老師對照課本。
+- 三大民變：朱一貴攻下府城，立法院民主議政園區 https://daap.ly.gov.tw/tw/daap/125-5937.html ；1721、1786、1862 三個年代與戴潮春攻破彰化城、義民，故宮 https://theme.npm.edu.tw/Academic/ChineseArtDownload.ashx?bid=6043&eid=291 ；另用教育部客語辭典「義民廟」文件核對
+- 巴克禮與《臺灣府城教會報》1885 年、白話字：文化部文化資產局 https://twh.boch.gov.tw/world-memory/detail.aspx?id=98&t=nominate ；新式學校：https://market.cloud.edu.tw/resources/web/1658430
+- 平埔族群遷入埔里（道光 3 年〔1823〕起）：中研院近代史研究所集刊 71 期 https://www.mh.sinica.edu.tw/MHDocument/PublicationDetail/PublicationDetail_1404.pdf
+- 四個通商口岸：臺灣大學論文 https://tdr.lib.ntu.edu.tw/bitstream/123456789/2388/1/ntu-106-1.pdf （1862～1865 年間淡水、雞籠、打狗、安平）；高雄關 https://web.customs.gov.tw/kaohsiung/singlehtml/495 ；基隆關 https://web.customs.gov.tw/keelung/singlehtml/190?cntId=cus3_190_190_4
+
+**核對結果**（2026-12-19 補查）：八堡圳、瑠公圳、加禮宛事件、馬偕、馬雅各、教會報、三大民變、埔里、四個口岸都已讀過上列原頁，和題目一致，沒有需要拿掉的考點。
+- 淡水設海關的年份有兩說：臺大論文、新北市文化局文章是 1862 年，關務署兩個海關的沿革是 1863 年。模擬卷不考這個年份。
+- 沒有另外讀原頁、依課綱共同內容寫的：史前文化分期、荷西鄭氏年代、水租、大稻埕茶行、植物隨高度變化、臺灣每人分到的雨量比世界平均少。請老師對照課本。
 
 ## 請老師對照課本的事項
 1. 歷史第 5 課有沒有教「大租、小租」和「對渡港口」。
