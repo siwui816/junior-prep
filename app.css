@@ -606,3 +606,7 @@ body[data-s] #app .fill input.right,.wq .fill input.right{background:var(--okbg)
 /* 大題標題換行時平均分配，避免只剩「分）」掉到第二行 */
 .secthead,.psect{text-wrap:balance}
 @media(max-width:600px){.secthead{font-size:18px}}
+/* 列印試卷時，卷首已有科目與範圍，不再印網頁上方的標題 */
+@media print{#app:has(.paper) .shead,#app:has(.paper) .tabline{display:none!important}}
+/* 紙本：選項排緊一點，省紙 */
+@media print{.paper .opts{gap:0 14px;margin-top:2px}.paper .opt{padding:3px 4px;min-height:0}.paper .pq{padding:7px 0;margin:0}.paper .psect{margin:12px 0 4px}.paper .fig{margin:6px 0}.paper .fig svg{max-height:210px}}

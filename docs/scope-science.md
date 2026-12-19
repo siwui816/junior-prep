@@ -12,6 +12,21 @@
 - 含氮廢物：SUNY Biology II https://courses.lumenlearning.com/suny-biology2xmaster/chapter/nitrogenous-wastes/ ；含羞草葉枕：https://pmc.ncbi.nlm.nih.gov/articles/PMC8566232 （這兩項看的是搜尋摘要，沒有讀原文）
 - 沒有查到康軒課本內頁，也沒有在國教院樂詞網逐一核對名詞；名詞採課程計畫用字與國中通用寫法。
 
+### 第二章實驗的現象與顏色（單元 b2x 的依據）
+
+| 實驗 | 出題採用的內容 | 來源 |
+|---|---|---|
+| 2-1 碘液 | 原本黃褐色，遇澱粉呈藍黑色；有些澱粉（如玉米粉、糯米粉）呈紫紅色，所以題目不拿這兩色互相當錯誤選項 | 康軒版課程計畫、Yavapai |
+| 2-1 本氏液 | 原本藍色，要隔水加熱才變色；糖由少到多約為藍、綠、黃、橙、紅 | 康軒版課程計畫、建國高中、Aberdeen |
+| 2-2 唾液 | 澱粉液加唾液，和澱粉液加清水比較；約 20～25 分鐘；澱粉減少、糖增加 | 康軒版課程計畫、建國高中、Yavapai |
+| 2-2 溫度 | 適當範圍內溫度越高作用越快，太熱則失去活性；題目中的時間數據是自編的 | 康軒版課程計畫 |
+
+- 康軒版課程計畫（彰化縣）：https://curriculum.chc.edu.tw/years/115/plans/1475/views/5-7自然科學.pdf 、https://curriculum.chc.edu.tw/years/114/plans/1323/views/5-7自然科學.pdf
+- 建國高中「澱粉和葡萄糖的測定」：https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/檢測葡萄糖與澱粉.pdf
+- Yavapai College, Saliva Lab：https://v5.yc.edu/v6/academics/pathway/biodocs/SalivaLab.pdf
+- University of Aberdeen（Rowett），本氏液教師說明：https://abdn.ac.uk/media/site/rowett/documents/Sourcing_Sugars_Teacher_BENEDICTS_2.pdf
+- 不出的深度：唾液澱粉酶的名稱、麥芽糖、還原糖與非還原糖（蔗糖不使本氏液變色）。題目只寫「糖」或「葡萄糖等糖」。
+
 ## 第一次段考
 | 節 | 該教到的深度 | 實驗、活動 | 程度 |
 |---|---|---|---|
