@@ -576,3 +576,24 @@ sup,sub{line-height:0;font-size:.72em}
 .passage table,.stem table,.explain table{border-collapse:collapse;margin:8px 0;font-size:.95em}
 .passage td,.passage th,.stem td,.stem th,.explain td,.explain th{border:1px solid var(--mute);padding:4px 10px;text-align:center}
 @media(max-width:600px){.listen{margin-left:0}}
+body[data-s] #app .nexam .chip{color:var(--scink,var(--ink))}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.rcard h3{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;color:var(--scink,var(--ink))}
+.rcard p{display:grid;grid-template-columns:6.2em 1fr;gap:8px;margin:0;padding:8px 0;border-top:1px dashed var(--scline,var(--line))}
+.rcard p.now{font-weight:700}
+/* 作答結果的顏色固定：對＝綠、錯＝紅，不跟著科目色變 */
+:root{--bad:light-dark(#c62840,#ff7d90);--badbg:light-dark(#fde3e8,#43202a);--okfill:light-dark(#1f7a4a,#6fd69a)}
+body[data-s] #app .opt.right .bub{background:var(--okfill);border-color:var(--okfill);color:light-dark(#fff,#14161a)}
+body[data-s] #app .opt.wrong,.wq .opt.wrong{background:var(--badbg)}
+body[data-s] #app .opt.wrong .bub,.wq .opt.wrong .bub{background:var(--bad);border-color:var(--bad);color:light-dark(#fff,#14161a)}
+body[data-s] #app .sheetgrid button.bad{background:var(--bad);border-color:var(--bad);color:light-dark(#fff,#14161a)}
+body[data-s] #app .fill input.wrong,.wq .fill input.wrong{background:var(--badbg);border-color:var(--bad)}
+body[data-s] #app .fill input.right,.wq .fill input.right{background:var(--okbg);border-color:var(--ok)}
+/* 圖片選項：三張並排 */
+.opts:has(.opt svg){display:grid;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}
+.opts:has(.opt svg):has(.opt:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.opt:has(svg){flex-direction:column;align-items:center;padding:8px 4px;gap:4px}
+.opt svg{width:100%;max-width:190px}
+.opt:has(svg)>span:last-child:not(.osay){width:100%;display:flex;justify-content:center}
+.lines{height:auto;background:none!important}.lines i{display:block;height:34px;border-bottom:1px solid var(--mute)}
+@media print{.paper .psect,.paper h2,.paper h3,.paper .passage h4{break-after:avoid}.paper .pq{break-inside:avoid}.lines i{height:29px;border-color:#999}}

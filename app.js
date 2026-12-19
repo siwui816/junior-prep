@@ -419,7 +419,7 @@ function home() {
       </div>
       <div class="cdown">
         ${window.MASCOTS ? MASCOTS.duo('mcd') : ''}
-        <div><small>距離第三次段考</small><b>${Math.max(0, days)}<span>天</span></b><small>${root.examDate ? `${mm}/${dd}` : '1/14、1/15、1/18'}・<a href="#settings">改日期</a></small></div>
+        <div><small>距離第三次段考</small><b>${Math.max(0, days)}<span>天</span></b><small>${root.examDate ? `${mm}/${dd}` : '1/14、1/15、1/18'}<br><a href="#settings">改日期</a></small></div>
       </div>
     </div>
     <h2 class="dh2">我的五科</h2>
@@ -473,9 +473,8 @@ function info() {
   <section class="band"><div class="wrap">
     <h2>段考日期</h2><ul class="rules"><li>第一次：2026/10/13–10/15</li><li>第二次：2026/11/25–11/27</li><li><b>第三次：2027/1/14（四）、1/15（五）、1/18（一）</b></li></ul>
     <h2 style="margin-top:28px">各科課本版本與範圍</h2>
-    <div class="scroll"><table class="sched"><thead><tr><th>科目</th><th>版本</th><th>第一次</th><th>第二次</th><th>第三次（模擬卷）</th></tr></thead><tbody>
-      ${ORDER.map(id => { return `<tr><td><b>${NAMES[id]}</b></td><td>${BOOKS[grade]?.[id] || ''}</td>${RANGE[id].map((t, k) => `<td>${k === 2 ? `<b>${t}</b>` : t}</td>`).join('')}</tr>`; }).join('')}
-    </tbody></table></div>
+    <div class="rgrid">${ORDER.map(id => `<div class="dcard rcard" data-s="${id}"><h3>${NAMES[id]}<span class="small mute">${BOOKS[grade]?.[id] || ''}</span></h3>${RANGE[id].map((t, k) => `<p class="${k === 2 ? 'now' : ''}"><b>${EXAMS[k + 1]}</b><span>${t}</span></p>`).join('')}</div>`).join('')}</div>
+    <p class="small mute">兩份模擬卷都考第三次段考範圍；第一、二次段考範圍請用「選單元考」。國文「成語」學校另有教材，本站的成語題是自選常用成語。</p>
     <h2 style="margin-top:32px">模擬卷怎麼算分</h2>
     <ul class="rules">
       <li>每份卷滿分 <b>100 分</b>，題目旁邊會寫幾分。</li>
@@ -594,7 +593,7 @@ function subject(id, view) {
   document.body.dataset.s = id;
   const s = subj(id);
   if (!s) { app.innerHTML = `<section class="band"><div class="wrap"><h1>${GRADES[grade]}${NAMES[id]}</h1><p>這一科的題目還在準備中。</p><p><a class="btn" href="#home">回首頁</a></p></div></section>`; return; }
-  const tabs = [['', '考試範圍'], ['notes', '重點整理'], ['exam', '模擬考・單元考'], ['print', '紙本試卷']];
+  const tabs = [['', '範圍'], ['notes', '重點'], ['exam', '考試'], ['print', '紙本']];
   app.innerHTML = `
   <section class="band shead"><div class="wrap">
     <h1>${MULTI ? GRADES[grade] + '・' : ''}${esc(s.name)}</h1>
@@ -617,7 +616,7 @@ function scopeView(s, box) {
     <div><h2>第三次段考考哪裡</h2>
       <p><b>${esc(s.book || '')}</b></p>
       <ul class="lessons">${(s.lessons || []).map(l => `<li><b>${esc(l.no)}</b>${esc(l.title)}${l.note ? `<span class="small mute">　${esc(l.note)}</span>` : ''}</li>`).join('')}</ul>
-      <p class="small mute">範圍依學校 115 學年度課程計畫。正式範圍以老師公告為準，如果不一樣，就到「模擬考・單元考」挑有考的單元練習。</p>
+      <p class="small mute">範圍依學校 115 學年度課程計畫。正式範圍以老師公告為準，如果不一樣，就到「考試」裡的「選單元考」挑有考的單元練習。</p>
       ${[1, 2].filter(e => units(s.id).some(u => u.exam === e)).length ? `<p class="small">要複習前面？第一、二次段考的單元也可以在<a href="#${s.id}-exam" data-go="${s.id}:unit">選單元考</a>裡勾選。</p>` : ''}
       ${s.tips ? `<h3 style="margin-top:24px">讀書小撇步</h3><ul>${s.tips.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}
     </div>
@@ -632,7 +631,7 @@ function scopeView(s, box) {
 }
 
 /* 一科全部的重點卡：第三次段考的在 s.notes，第一、二次的在單元檔的 note。rid 是「讀完了」的記號 */
-const notesOf = s => [...(s.notes || []).map((n, i) => ({exam:EXNOW, rid:i, ...n})), ...units(s.id).filter(u => u.note).map(u => ({topic:unitName(u), exam:u.exam, rid:u.key, ...u.note}))];
+const notesOf = s => [...(s.notes || []).map((n, i) => ({exam:EXNOW, rid:i, ...n})), ...units(s.id).filter(u => u.note).map(u => ({...u.note, topic:unitName(u), exam:u.exam, rid:u.key}))];
 function notes(s, box) {
   const rk = `${s.id}`;
   const all = notesOf(s), hasE = [...new Set(all.map(n => n.exam))].length > 1;
@@ -682,7 +681,7 @@ function examView(s, box) {
   let pick = state._pick?.[s.id] ?? 0, ex = null;
   if (typeof pick === 'string') { ex = hasU && pick !== 'unit' ? byKey(s.id, pick) : null; if (!ex) pick = hasU ? 'unit' : 0; if (ex && !state[ex.key]?.end && !state[ex.key]?.done) { ex = null; pick = 'unit'; } }
   if (typeof pick === 'number') { pick = Math.min(pick, list.length - 1); ex = list[pick]; }
-  const chooser = list.length > 1 || hasU ? `<div class="row noprint" style="margin-bottom:16px">${list.map((e, i) => `<button class="${i === pick ? '' : 'ghost'}" data-pick="${i}">${e.title}</button>`).join('')}${hasU ? `<button class="${typeof pick === 'string' ? '' : 'ghost'}" data-pick="unit">選單元考</button>` : ''}</div>` : '';
+  const chooser = list.length > 1 || hasU ? `<div class="row noprint" style="margin-bottom:16px">${list.map((e, i) => `<button class="${i === pick ? '' : 'ghost'}" data-pick="${i}">模擬卷${'一二三四'[i]}</button>`).join('')}${hasU ? `<button class="${typeof pick === 'string' ? '' : 'ghost'}" data-pick="unit">選單元考</button>` : ''}</div>` : '';
   if (!ex) { unitPicker(s, box, chooser); return; }
   const st = exState(ex.key);
   const has = t => ex.qs.some(q => typ(q) === t);
@@ -938,7 +937,7 @@ function paper(s, box) {
   const all = papers(s.id), hasU = units(s.id).length > 0;
   const um = hasU && state._paper?.[s.id] === 'unit', si = um ? 'unit' : Math.min(+state._paper?.[s.id] || 0, all.length - 1);
   const ex = um ? unitExam(s.id, unitSel(s.id)) : all[si];
-  let pchooser = all.length > 1 || hasU ? `<div class="row noprint" style="margin-bottom:16px">${all.map((x, i) => `<button class="${i === si ? '' : 'ghost'}" data-pp="${i}">${x.title}</button>`).join('')}${hasU ? `<button class="${um ? '' : 'ghost'}" data-pp="unit">選單元印</button>` : ''}</div>` : '';
+  let pchooser = all.length > 1 || hasU ? `<div class="row noprint" style="margin-bottom:16px">${all.map((x, i) => `<button class="${i === si ? '' : 'ghost'}" data-pp="${i}">模擬卷${'一二三四'[i]}</button>`).join('')}${hasU ? `<button class="${um ? '' : 'ghost'}" data-pp="unit">選單元印</button>` : ''}</div>` : '';
   if (um) pchooser += `<div class="noprint" style="margin-bottom:18px">${unitBoxes(s.id, unitSel(s.id))}</div>`;
   const bindP = () => {
     if (um) bindUnits(box, s.id, () => { const y = scrollY; paper(s, box); scrollTo(0, y); });
@@ -958,7 +957,7 @@ function paper(s, box) {
     if (t === 'single') b = `<div class="opts ${q.wide ? 'wide' : ''}">${q.options.map((o, k) => `<div class="opt"><span class="bub">${L[k]}</span><span>${o}</span></div>`).join('')}</div>`;
     else if (t === 'fill') b = `<div class="fills">${q.answer.map((_, j) => `<span class="pbox">${esc((q.blanks || [])[j] || (q.answer.length > 1 ? `(${j + 1})` : ''))}＿＿＿＿＿＿</span>`).join('')}${q.unit && q.answer.length < 2 ? q.unit : ''}</div>`;
     else if (t === 'calc') b = `<div class="workbox"></div><div class="fills">${q.answer.map((_, j) => `<span class="pbox">${esc((q.blanks || [])[j] || '答')}：＿＿＿＿＿＿＿＿${q.answer.length < 2 ? q.unit || '' : ''}</span>`).join('')}</div>`;
-    else if (t === 'open') b = '<div class="lines"></div>';
+    else if (t === 'open') b = '<div class="lines"><i></i><i></i><i></i><i></i></div>';
     const pre = t === 'tf' || t === 'single' ? '<span class="pparen">（　　）</span>' : '';
     body += `<div class="q pq t-${t}"${q.say != null ? ` data-say="${esc(q.say)}"` : ''}><div class="stem"><span class="no">${pre}${i + 1}.</span><div>${q.stem || ''}${q.noP ? '' : `<span class="small mute">（${pts(q)} 分）</span>`}</div></div>${q.fig ? `<div class="fig">${figHTML(q.fig)}</div>` : ''}${b}</div>`;
   });
@@ -1155,6 +1154,6 @@ async function checkNew(first) {
 checkNew(true);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) checkNew(false); });
 
-window.JUNIOR = {notesOf, fillRes, figHTML, scoreQ, grade:grade_, exams, papers, units, unitExam, norm, blankRes, setGrade, enRuns, readQuestion, trend, histOf, get state() { return state; }};
+window.JUNIOR = {qHTML, notesOf, fillRes, figHTML, scoreQ, grade:grade_, exams, papers, units, unitExam, norm, blankRes, setGrade, enRuns, readQuestion, trend, histOf, get state() { return state; }};
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 }
