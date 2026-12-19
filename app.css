@@ -597,3 +597,9 @@ body[data-s] #app .fill input.right,.wq .fill input.right{background:var(--okbg)
 .opt:has(svg)>span:last-child:not(.osay){width:100%;display:flex;justify-content:center}
 .lines{height:auto;background:none!important}.lines i{display:block;height:34px;border-bottom:1px solid var(--mute)}
 @media print{.paper .psect,.paper h2,.paper h3,.paper .passage h4{break-after:avoid}.paper .pq{break-inside:avoid}.lines i{height:29px;border-color:#999}}
+
+/* 整句填空用滿版寬；題組附圖在寬畫面不要放太大 */
+.fill.long{flex:1 1 100%;flex-wrap:wrap}.fill.long input{width:100%;max-width:640px;box-sizing:border-box}.pbox{overflow-wrap:anywhere}
+.passage svg{max-width:440px}
+/* 注音和聲調不拆成兩行 */
+.zy{white-space:nowrap}

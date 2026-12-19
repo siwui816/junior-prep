@@ -79,6 +79,7 @@ const totalOf = qs => r1(qs.reduce((a, q) => a + pts(q), 0));
 
 /* ---------- 計分 ---------- */
 const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const longA = a => Math.max(...String(a).split('|').map(x => x.length)) > 14 ? ' long' : '';   // 要寫整句的空格給滿版寬
 const norm = v => norm0(String(v ?? '').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => '^' + [...m].map(c => c === '⁻' ? '-' : SUP.indexOf(c)).join('')).replace(/[＋]/g, '+').replace(/[＝]/g, '=').replace(/[（]/g, '(').replace(/[）]/g, ')').replace(/[＾]/g, '^').replace(/[×✕✖＊]/g, '*').replace(/(\d)\s*[xX]\s*(?=10(\^|\D|$))/g, '$1*').replace(/[；]/g, ';').replace(/[：]/g, ':')).replace(/^\(([-\d./]+)\)$/, '$1').replace(/^\+(?=[\d])/, '').replace(/\^\(([-\d]+)\)/g, '^$1');
 const norm0 = v => String(v ?? '').replace(/[０-９／]/g, c => c === '／' ? '/' : String.fromCharCode(c.charCodeAt(0) - 65248)).replace(/(\d)[\s　]+(\d+)\s*\/\s*(\d)/g, '$1又$2/$3').replace(/[\s　]/g, '').replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 65248))
   .replace(/[，,](?=\d{3}(\D|$))/g, '').replace(/／/g, '/').replace(/．/g, '.').replace(/[－−–—]/g, '-').replace(/[‘’`´]/g, "'").replace(/[“”]/g, '"').replace(/[？]/g, '?').replace(/[！]/g, '!').replace(/[。.?!]+$/, '').toLowerCase()
@@ -509,7 +510,7 @@ function wrongBook() {
         const t = typ(x.q);
         const ctrl = t === 'single' ? `<div class="opts" style="margin-left:0">${x.q.options.map((o, k) => `<button class="opt" data-k="${k}"><span class="bub">${L[k]}</span><span>${o}</span></button>`).join('')}</div>`
           : t === 'tf' ? `<div class="opts tfo" style="margin-left:0">${['○ 對', '✕ 錯'].map((o, k) => `<button class="opt" data-k="${k}"><span>${o}</span></button>`).join('')}</div>`
-          : `<div class="fills" style="margin-left:0">${x.q.answer.map((_, j) => `<label class="fill"><span>${esc((x.q.blanks || [])[j] || (x.q.answer.length > 1 ? `第 ${j + 1} 格` : '答'))}</span><input data-wb="${j}" autocomplete="off"></label>`).join('')}${x.q.unit && x.q.answer.length < 2 ? `<span class="mute">${x.q.unit}</span>` : ''}<button class="wcheck">對答案</button></div>`;
+          : `<div class="fills" style="margin-left:0">${x.q.answer.map((_, j) => `<label class="fill${longA(x.q.answer[j])}"><span>${esc((x.q.blanks || [])[j] || (x.q.answer.length > 1 ? `第 ${j + 1} 格` : '答'))}</span><input data-wb="${j}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>`).join('')}${x.q.unit && x.q.answer.length < 2 ? `<span class="mute">${x.q.unit}</span>` : ''}<button class="wcheck">對答案</button></div>`;
         return `<article class="wq" data-s="${x.id}" data-k="${x.k}"${x.q.listen ? ' data-say="" data-listen="1"' : x.q.say != null ? ` data-say="${esc(x.q.say)}"` : ''}>
           <p class="wmeta"><span class="tag2">${NAMES[x.id]}</span>${esc(x.ex.title)}・第 ${x.i + 1} 題・${esc(x.q.topic || '')}${x.fixed ? '<span class="fixed">已訂正</span>' : ''}</p>
           ${p ? `<details class="passage"><summary>先看文章</summary><div>${p.title ? `<h4>${p.title}</h4>` : ''}${p.html || ''}</div></details>` : ''}
@@ -885,7 +886,7 @@ function qHTML(q, i, st, done, fk) {
     const labels = q.blanks || q.answer.map((_, j) => q.answer.length > 1 ? `第 ${j + 1} 格` : '答');
     const res = done ? fillRes(q, a) : [];
     body = `${t === 'calc' ? `<div class="wrow"><span class="small mute">算式（電腦不改，可以不寫）</span></div><textarea class="work" id="work-${i}" data-o="${i}" ${done ? 'readonly' : ''} placeholder="把算式寫在這裡">${esc(st.open[i] || '')}</textarea>` : ''}
-      <div class="fills">${q.answer.map((_, j) => `<label class="fill"><span>${esc(labels[j])}</span><input id="f-${i}-${j}" class="${done ? (res[j] === 'ok' ? 'right' : res[j] === 'check' ? 'check' : 'wrong') : ''}" data-f="${i}" data-b="${j}" autocomplete="off" value="${esc(Array.isArray(a) ? a[j] || '' : '')}" ${done ? 'readonly' : ''}></label>`).join('')}${q.unit && q.answer.length < 2 ? `<span class="unit">${q.unit}</span>` : ''}</div>`;
+      <div class="fills">${q.answer.map((_, j) => `<label class="fill${longA(q.answer[j])}"><span>${esc(labels[j])}</span><input id="f-${i}-${j}" class="${done ? (res[j] === 'ok' ? 'right' : res[j] === 'check' ? 'check' : 'wrong') : ''}" data-f="${i}" data-b="${j}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(Array.isArray(a) ? a[j] || '' : '')}" ${done ? 'readonly' : ''}></label>`).join('')}${q.unit && q.answer.length < 2 ? `<span class="unit">${q.unit}</span>` : ''}</div>`;
   } else {
     body = `<div class="wrow"><span class="small mute">作答區</span></div>
       <textarea id="open-${i}" data-o="${i}" ${done ? 'readonly' : ''} placeholder="寫完整的句子">${esc(st.open[i] || '')}</textarea>`;
@@ -955,7 +956,7 @@ function paper(s, box) {
     lastP = q.passage || null;
     let b = '';
     if (t === 'single') b = `<div class="opts ${q.wide ? 'wide' : ''}">${q.options.map((o, k) => `<div class="opt"><span class="bub">${L[k]}</span><span>${o}</span></div>`).join('')}</div>`;
-    else if (t === 'fill') b = `<div class="fills">${q.answer.map((_, j) => `<span class="pbox">${esc((q.blanks || [])[j] || (q.answer.length > 1 ? `(${j + 1})` : ''))}＿＿＿＿＿＿</span>`).join('')}${q.unit && q.answer.length < 2 ? q.unit : ''}</div>`;
+    else if (t === 'fill') b = `<div class="fills">${q.answer.map((_, j) => `<span class="pbox">${esc((q.blanks || [])[j] || (q.answer.length > 1 ? `(${j + 1})` : ''))}${longA(q.answer[j]) ? '＿'.repeat(24) : '＿＿＿＿＿＿'}</span>`).join('')}${q.unit && q.answer.length < 2 ? q.unit : ''}</div>`;
     else if (t === 'calc') b = `<div class="workbox"></div><div class="fills">${q.answer.map((_, j) => `<span class="pbox">${esc(((q.blanks || [])[j] || '答').replace(/([^＝=：])$/, '$1：'))}＿＿＿＿＿＿＿＿${q.answer.length < 2 ? q.unit || '' : ''}</span>`).join('')}</div>`;
     else if (t === 'open') b = '<div class="lines"><i></i><i></i><i></i><i></i></div>';
     const pre = t === 'tf' || t === 'single' ? '<span class="pparen">（　　）</span>' : '';

@@ -2,13 +2,13 @@
    用法：node tools/shot.js <科目> <考卷> [選項]
      考卷：1、2（模擬卷）、單元 key（例如 m24）、notes（重點卡，第三次）、notes1、notes2
      --size=375|1280   --dark   --fresh（還沒交卷的樣子，預設是交卷後有詳解）   --print（紙本 PDF）   --fig（只看有圖的題目）
-     --out=資料夾（預設 scratchpad）   --check（只做自動檢查，不存圖）
+     --out=資料夾（預設系統暫存區）   --check（只做自動檢查，不存圖）
    自動檢查：超出畫面寬度、SVG 的字超出邊界、字和字重疊、字壓在線上、字太小、undefined。 */
 const {spawn} = require('child_process'), fs = require('fs'), os = require('os'), path = require('path'), http = require('http');
 const ROOT = path.join(__dirname, '..'), args = process.argv.slice(2), opt = Object.fromEntries(args.filter(a => a.startsWith('--')).map(a => { const [k, v] = a.slice(2).split('='); return [k, v ?? true]; }));
 const [subj, which] = args.filter(a => !a.startsWith('--'));
 if (!which) { console.log(fs.readFileSync(__filename, 'utf8').split('*/')[0]); process.exit(1); }
-const size = +(opt.size || 375), cols = size > 600 ? 1 : 4, colH = size > 600 ? 1500 : 1450, out = opt.out || '/private/tmp/claude-501/s/489440870670/scratchpad/shots';
+const size = +(opt.size || 375), cols = size > 600 ? 1 : 4, colH = size > 600 ? 1500 : 1450, out = opt.out || path.join(os.tmpdir(), 'junior-shots');
 const mime = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css'};
 const srv = http.createServer((q, r) => { const f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); r.end(); return; } r.writeHead(200, {'content-type': (mime[path.extname(f)] || 'application/octet-stream') + '; charset=utf-8'}); fs.createReadStream(f).pipe(r); });
 const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'jshot-')), sleep = ms => new Promise(r => setTimeout(r, ms));
