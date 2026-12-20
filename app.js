@@ -36,7 +36,7 @@ const subj = id => BANK[`g${grade}-${id}`];
 function sets(id) {
   const s = subj(id); if (!s) return [];
   const base = {key:'1', title:s.paperTitle || '第三次段考模擬卷', scope:s.scope || '', questions:s.questions || [], passages:s.passages || {}};
-  const more = (window.SETS || []).filter(x => x.subject === id && +x.grade === grade);
+  const more = (window.SETS || []).filter(x => x.subject === id && +x.grade === grade).sort((a, b) => a.key - b.key);
   if (more.length) base.title += '（第一份）';
   return [base, ...more];
 }
@@ -244,7 +244,7 @@ function scoresPage() {
     <p class="mute">${GRADES[grade]}每次模擬考交卷後，成績會自動記在這裡。線往上走是進步，往下走就要多複習。</p></div></section>
   <section class="band"><div class="wrap">${!ids.length ? `<p>${GRADES[grade]}的題目還在準備中，所以還沒有成績。</p>` : `
     <div class="ggrid">${ids.map(card).join('')}</div>
-    <p class="small mute gnote">同一份考卷重寫時，可能因為記得答案而分數變高。每科有兩份卷，換著寫，曲線會更準。單元考範圍小、題目少，分數和整份模擬卷不能直接比，請看考的是哪一份。${all.some(x => x.p) ? '空心的點代表還有題目沒給分，分數之後會變。' : ''}</p>
+    <p class="small mute gnote">同一份考卷重寫時，可能因為記得答案而分數變高。每科有五份卷，換著寫，曲線會更準。單元考範圍小、題目少，分數和整份模擬卷不能直接比，請看考的是哪一份。${all.some(x => x.p) ? '空心的點代表還有題目沒給分，分數之後會變。' : ''}</p>
     <h2 style="margin-top:34px">每次的成績</h2>
     ${all.length ? `<div class="chips"><button type="button" class="chip ${f === 'all' ? 'on' : ''}" data-sf="all" aria-pressed="${f === 'all'}">全部 ${all.length}</button>${ids.filter(id => histOf(id).length).map(id => `<button type="button" class="chip ${f === id ? 'on' : ''}" data-s="${id}" data-sf="${id}" aria-pressed="${f === id}">${NAMES[id]} ${histOf(id).length}</button>`).join('')}</div>
     <div class="scroll"><table class="sched gtable"><thead><tr><th>日期</th><th>科目</th><th>次數</th><th>分數</th><th>和上次比</th><th>作答</th><th></th></tr></thead><tbody>
@@ -475,7 +475,7 @@ function info() {
     <h2>段考日期</h2><ul class="rules"><li>第一次：2026/10/13–10/15</li><li>第二次：2026/11/25–11/27</li><li><b>第三次：2027/1/14（四）、1/15（五）、1/18（一）</b></li></ul>
     <h2 style="margin-top:28px">各科課本版本與範圍</h2>
     <div class="rgrid">${ORDER.map(id => `<div class="dcard rcard" data-s="${id}"><h3>${NAMES[id]}<span class="small mute">${BOOKS[grade]?.[id] || ''}</span></h3>${RANGE[id].map((t, k) => `<p class="${k === 2 ? 'now' : ''}"><b>${EXAMS[k + 1]}</b><span>${t}</span></p>`).join('')}</div>`).join('')}</div>
-    <p class="small mute">兩份模擬卷都考第三次段考範圍；第一、二次段考範圍請用「選單元考」。國文「成語」學校另有教材，本站的成語題是自選常用成語。</p>
+    <p class="small mute">每科五份模擬卷都考第三次段考範圍；第一、二次段考範圍請用「選單元考」。國文「成語」學校另有教材，本站的成語題是自選常用成語。</p>
     <h2 style="margin-top:32px">模擬卷怎麼算分</h2>
     <ul class="rules">
       <li>每份卷滿分 <b>100 分</b>，題目旁邊會寫幾分。</li>
@@ -682,7 +682,7 @@ function examView(s, box) {
   let pick = state._pick?.[s.id] ?? 0, ex = null;
   if (typeof pick === 'string') { ex = hasU && pick !== 'unit' ? byKey(s.id, pick) : null; if (!ex) pick = hasU ? 'unit' : 0; if (ex && !state[ex.key]?.end && !state[ex.key]?.done) { ex = null; pick = 'unit'; } }
   if (typeof pick === 'number') { pick = Math.min(pick, list.length - 1); ex = list[pick]; }
-  const chooser = list.length > 1 || hasU ? `<div class="row noprint" style="margin-bottom:16px">${list.map((e, i) => `<button class="${i === pick ? '' : 'ghost'}" data-pick="${i}">模擬卷${'一二三四'[i]}</button>`).join('')}${hasU ? `<button class="${typeof pick === 'string' ? '' : 'ghost'}" data-pick="unit">選單元考</button>` : ''}</div>` : '';
+  const chooser = list.length > 1 || hasU ? `<div class="row noprint picks" style="margin-bottom:16px">${list.map((e, i) => `<button class="${i === pick ? '' : 'ghost'}" data-pick="${i}">模擬卷${'一二三四五六七八九'[i]}</button>`).join('')}${hasU ? `<button class="${typeof pick === 'string' ? '' : 'ghost'}" data-pick="unit">選單元考</button>` : ''}</div>` : '';
   if (!ex) { unitPicker(s, box, chooser); return; }
   const st = exState(ex.key);
   const has = t => ex.qs.some(q => typ(q) === t);
@@ -690,6 +690,7 @@ function examView(s, box) {
     box.innerHTML = `<section class="band"><div class="wrap startbox">${chooser}
       <h2>${s.name}・${ex.title}</h2>
       ${ex.set.scope ? `<p class="mute">範圍：${esc(ex.set.scope)}</p>` : ''}
+      ${ex.set.focus ? `<p><b>這份的重點：</b>${esc(ex.set.focus)}</p>` : ''}
       <p>${countTypes(ex.qs)}，共 ${ex.qs.length} 題，滿分 ${totalOf(ex.qs)} 分，時間 ${ex.minutes} 分鐘。</p>
       <ul class="rules">
         ${ex.qs.some(q => q.listen) ? '<li><b>聽力題</b>：按「播放」聽英文，限時模式每題最多播 2 次。建議戴耳機，先按一題試試聲音。</li>' : ''}
@@ -938,7 +939,7 @@ function paper(s, box) {
   const all = papers(s.id), hasU = units(s.id).length > 0;
   const um = hasU && state._paper?.[s.id] === 'unit', si = um ? 'unit' : Math.min(+state._paper?.[s.id] || 0, all.length - 1);
   const ex = um ? unitExam(s.id, unitSel(s.id)) : all[si];
-  let pchooser = all.length > 1 || hasU ? `<div class="row noprint" style="margin-bottom:16px">${all.map((x, i) => `<button class="${i === si ? '' : 'ghost'}" data-pp="${i}">模擬卷${'一二三四'[i]}</button>`).join('')}${hasU ? `<button class="${um ? '' : 'ghost'}" data-pp="unit">選單元印</button>` : ''}</div>` : '';
+  let pchooser = all.length > 1 || hasU ? `<div class="row noprint picks" style="margin-bottom:16px">${all.map((x, i) => `<button class="${i === si ? '' : 'ghost'}" data-pp="${i}">模擬卷${'一二三四五六七八九'[i]}</button>`).join('')}${hasU ? `<button class="${um ? '' : 'ghost'}" data-pp="unit">選單元印</button>` : ''}</div>` : '';
   if (um) pchooser += `<div class="noprint" style="margin-bottom:18px">${unitBoxes(s.id, unitSel(s.id))}</div>`;
   const bindP = () => {
     if (um) bindUnits(box, s.id, () => { const y = scrollY; paper(s, box); scrollTo(0, y); });

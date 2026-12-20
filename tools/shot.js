@@ -82,7 +82,7 @@ function lint(fig) {
   const bad = await js(`F[0].contentWindow.eval('('+${JSON.stringify(lint.toString())}+')()')`);
   console.log(`== ${tag} 自動檢查：${bad.length ? '' : '沒有問題'}`); bad.forEach(b => console.log('  ' + b));
   if (opt.check) { quit(0); return; }
-  let hs = await js(`[...F[0].contentDocument.querySelectorAll('${sel}')].map(e=>{const r=e.getBoundingClientRect(),c=F[0].contentWindow.getComputedStyle(e);return [r.height+parseFloat(c.marginTop)+parseFloat(c.marginBottom)+(${isNote}?18:0),!!e.querySelector('svg')||/passage/.test(e.className)]})`);
+  let hs = await js(`[...F[0].contentDocument.querySelectorAll('${sel}')].map(e=>{const r=e.getBoundingClientRect(),c=F[0].contentWindow.getComputedStyle(e);return [r.height+parseFloat(c.marginTop)+parseFloat(c.marginBottom)+(${isNote}?18:0),!!e.querySelector('svg,table')||/passage/.test(e.className)]})`);
   const groups = []; let a = 0, h = 0; hs.forEach(([x, f], i) => { if (h + x > colH && i > a) { groups.push([a, i]); a = i; h = 0; } h += x; }); groups.push([a, hs.length]);
   const gs = opt.fig ? groups.filter(([p, q]) => hs.slice(p, q).some(x => x[1])) : groups;
   for (let p = 0; p * cols < gs.length; p++) {

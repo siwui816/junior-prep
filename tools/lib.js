@@ -7,7 +7,7 @@ function loadFile(file) {
   vm.runInContext(fs.readFileSync(path.resolve(file), 'utf8'), ctx, {filename: file});
   const w = ctx.window, out = [];
   Object.entries(w.BANK || {}).forEach(([k, s]) => out.push({kind: 'paper', subject: s.id, label: `${s.name} 第一份`, key: '1', ...s}));
-  (w.SETS || []).forEach(s => out.push({kind: 'set', label: `${s.subject} 第二份`, ...s}));
+  (w.SETS || []).forEach(s => out.push({kind: 'set', label: `${s.subject} 第${'一二三四五六七八九'[s.key - 1]}份`, ...s}));
   (w.UNITS || []).forEach(s => out.push({kind: 'unit', label: `${s.subject} ${s.key} ${s.no} ${s.title}`, ...s}));
   return out;
 }

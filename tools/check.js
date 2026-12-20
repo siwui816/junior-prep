@@ -15,7 +15,7 @@ for (const file of files) {
     const err = [], warn = [], unit = s.kind === 'unit', qs = s.questions || [], uname = `${s.no} ${s.title}`;
     const need = {paper: ['grade','id','name','book','paperTitle','scope','lessons','minutes','tips','notes'], set: ['grade','subject','key','title','scope','minutes'], unit: ['grade','subject','key','exam','no','title','scope','minutes']}[s.kind];
     need.forEach(k => { if (s[k] == null) err.push(`缺少欄位 ${k}`); });
-    if (s.kind === 'set' && s.notes) err.push('第二份卷不放重點卡');
+    if (s.kind === 'set' && s.notes) err.push('第二份以後的卷不放重點卡');
     const base = all.find(x => x.s.kind === 'paper' && x.s.subject === s.subject)?.s;
     const topics = new Set((s.kind === 'paper' ? s.notes : base?.notes || []).map(n => n.topic)); if (unit) topics.add(uname);
     const cards = [...(s.kind === 'paper' ? s.notes : []), ...(s.note ? [s.note] : [])];
